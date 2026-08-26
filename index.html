@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RPG Game Maker - AI Engine</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="game-container">
+        <!-- Header -->
+        <div class="header">
+            <h1>⚔️ RPG Game Maker</h1>
+            <div class="header-info">
+                <span id="playerLevel">Level: 1</span>
+                <span id="playerExp">EXP: 0/100</span>
+                <span id="playerGold">Gold: 0</span>
+            </div>
+        </div>
+
+        <!-- Main Game Area -->
+        <div class="main-content">
+            <!-- Map/World View -->
+            <div class="game-world">
+                <canvas id="gameCanvas" width="800" height="500"></canvas>
+                <div class="map-info">
+                    <p id="locationName">Starter Village</p>
+                    <p id="locationDesc">A peaceful village where your adventure begins</p>
+                </div>
+            </div>
+
+            <!-- Right Sidebar -->
+            <div class="sidebar">
+                <!-- Character Stats -->
+                <div class="panel character-panel">
+                    <h2>👤 Character</h2>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <span>Name:</span>
+                            <input type="text" id="playerName" value="Hero" maxlength="15">
+                        </div>
+                        <div class="stat-item">
+                            <span>HP:</span>
+                            <div class="stat-bar">
+                                <div id="hpBar" class="bar-fill" style="width: 100%"></div>
+                            </div>
+                            <span id="hpText">100/100</span>
+                        </div>
+                        <div class="stat-item">
+                            <span>MP:</span>
+                            <div class="stat-bar">
+                                <div id="mpBar" class="bar-fill mp" style="width: 100%"></div>
+                            </div>
+                            <span id="mpText">50/50</span>
+                        </div>
+                        <div class="stat-row">
+                            <div class="stat-box">
+                                <span>ATK</span>
+                                <p id="atkStat">10</p>
+                            </div>
+                            <div class="stat-box">
+                                <span>DEF</span>
+                                <p id="defStat">5</p>
+                            </div>
+                            <div class="stat-box">
+                                <span>SPD</span>
+                                <p id="spdStat">8</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inventory -->
+                <div class="panel inventory-panel">
+                    <h2>🎒 Inventory</h2>
+                    <div id="inventoryList" class="inventory-grid">
+                        <!-- Items akan ditampilkan di sini -->
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="panel actions-panel">
+                    <h2>⚡ Actions</h2>
+                    <div class="action-buttons">
+                        <button class="action-btn" id="explorBtn">Explore</button>
+                        <button class="action-btn" id="restBtn">Rest</button>
+                        <button class="action-btn" id="saveBtn">Save Game</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Dialog Area -->
+        <div class="dialog-area">
+            <div id="dialogBox" class="dialog-box">
+                <div class="dialog-content">
+                    <p id="dialogText">Welcome to RPG Game Maker! Click Explore to start your adventure.</p>
+                </div>
+                <div class="dialog-choices" id="dialogChoices"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Battle Modal -->
+    <div id="battleModal" class="modal hidden">
+        <div class="battle-container">
+            <div class="battle-header">
+                <h2>⚔️ Battle Start!</h2>
+            </div>
+            <div class="battle-content">
+                <div class="battle-side player-side">
+                    <h3 id="playerBattleName">Player</h3>
+                    <div class="battle-stat">
+                        <span>HP:</span>
+                        <div class="stat-bar">
+                            <div id="playerBattleHp" class="bar-fill" style="width: 100%"></div>
+                        </div>
+                        <span id="playerBattleHpText">100/100</span>
+                    </div>
+                </div>
+
+                <div class="vs">VS</div>
+
+                <div class="battle-side enemy-side">
+                    <h3 id="enemyName">Enemy</h3>
+                    <div class="battle-stat">
+                        <span>HP:</span>
+                        <div class="stat-bar">
+                            <div id="enemyBattleHp" class="bar-fill" style="width: 100%"></div>
+                        </div>
+                        <span id="enemyBattleHpText">50/50</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="battle-actions">
+                <button class="battle-btn" id="attackBtn">Attack</button>
+                <button class="battle-btn" id="skillBtn">Skill</button>
+                <button class="battle-btn" id="itemBtn">Item</button>
+                <button class="battle-btn" id="fleeBtn">Flee</button>
+            </div>
+
+            <div id="battleLog" class="battle-log">
+                <p>Battle started!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="game-engine.js"></script>
+    <script src="character.js"></script>
+    <script src="battle.js"></script>
+    <script src="world.js"></script>
+    <script src="ai-script.js"></script>
+</body>
+</html>
